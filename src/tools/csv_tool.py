@@ -1,5 +1,8 @@
-import pandas as pd
+import logging
 from pathlib import Path
+
+logger = logging.getLogger(__name__)
+import pandas as pd
 
 
 def load_csv(file_path: str) -> list[dict]:
@@ -38,8 +41,8 @@ def load_csv(file_path: str) -> list[dict]:
                     "chunk": f"ranking_{col}",
                     "content": sorted_text
                 })
-            except:
-                pass
+            except (KeyError, ValueError, TypeError) as e:
+                logger.warning("Skipped sorted-columns chunk: %s", e)
 
     # Chunk 3+: One rich chunk per row
     for idx, row in df.iterrows():

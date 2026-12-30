@@ -1,5 +1,6 @@
-import fitz  # PyMuPDF
 from pathlib import Path
+
+import fitz  # PyMuPDF
 
 
 def load_pdf(file_path: str) -> list[dict]:

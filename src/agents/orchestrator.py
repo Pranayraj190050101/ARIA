@@ -1,13 +1,14 @@
-from langgraph.graph import StateGraph, END
-from langchain_groq import ChatGroq
-from dotenv import load_dotenv
-from typing import TypedDict
 import os
+from typing import TypedDict
 
-from src.agents.retriever import hybrid_search, build_bm25_index
-from src.tools.search_tool import store_chunks
-from src.agents.ingestion import run_ingestion_agent
+from dotenv import load_dotenv
+from langchain_groq import ChatGroq
+from langgraph.graph import END, StateGraph
+
 from src.agents.evaluator import guard_input, run_evaluator_agent
+from src.agents.ingestion import run_ingestion_agent
+from src.agents.retriever import build_bm25_index, hybrid_search
+from src.tools.search_tool import store_chunks
 
 load_dotenv()
 
@@ -72,7 +73,7 @@ def ingest_node(state: ARIAState) -> ARIAState:
                 chunks = run_ingestion_agent(file_path)
                 all_chunks.extend(chunks)
                 print(f"[Orchestrator] Ingested: {filename}")
-            except Exception as e:
+            except Exception as e:  # noqa: BLE001 - skip any unreadable file, keep ingesting
                 print(f"[Orchestrator] Skipped {filename}: {e}")
 
     store_chunks(all_chunks)
@@ -95,7 +96,7 @@ def retrieve_node(state: ARIAState) -> ARIAState:
         filtered = results[:3]
     
     state["search_results"] = filtered
-    state["sources"] = list(set([r["source"] for r in filtered]))
+    state["sources"] = sorted({r["source"] for r in filtered})
     return state
 
 

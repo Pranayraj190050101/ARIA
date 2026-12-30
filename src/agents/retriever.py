@@ -1,7 +1,7 @@
-from src.tools.search_tool import store_chunks, semantic_search
-from src.agents.ingestion import run_ingestion_agent
 from rank_bm25 import BM25Okapi
 
+from src.agents.ingestion import run_ingestion_agent
+from src.tools.search_tool import semantic_search, store_chunks
 
 # Store BM25 index in memory
 bm25_index = None

@@ -1,10 +1,12 @@
-from qdrant_client import QdrantClient
-from qdrant_client.models import Distance, VectorParams, PointStruct
-from src.utils.embeddings import get_embedding
-from dotenv import load_dotenv
 import os
-import uuid
 import time
+import uuid
+
+from dotenv import load_dotenv
+from qdrant_client import QdrantClient
+from qdrant_client.models import Distance, PointStruct, VectorParams
+
+from src.utils.embeddings import get_embedding
 
 load_dotenv()
 
